@@ -1,0 +1,37 @@
+# Privacy Policy — Announcement on Google Devices (Announce)
+
+**Effective Date:** December 18, 2026  
+**Developer:** Amrit (`amritsinghbains`)  
+**App Name:** Announcement on Google Devices (displayed as **Announce**)  
+**Package ID:** `app.announcement`
+
+Announcement on Google Devices (**"the App"**) is a local-network voice announcement utility for Google Cast speakers, displays, and Speaker Groups. Your privacy is central to how the App is built.
+
+## 1. Information We Do Not Collect
+- We do **not** require an account or login.
+- We do **not** collect, transmit, sell, or share personal data, analytics, crash telemetry, or advertising identifiers.
+- We do **not** display ads or use advertising SDKs.
+- We do **not** upload your voice recordings or saved announcement titles to any cloud server.
+
+## 2. Permissions & How Data Is Used On-Device
+- **Microphone (`RECORD_AUDIO`):** Used only when you press and hold the microphone button to record a voice announcement. Audio stays strictly on your device and local Wi-Fi network.
+- **Local Network & Wi-Fi (`INTERNET`, `ACCESS_NETWORK_STATE`, `ACCESS_WIFI_STATE`, `CHANGE_WIFI_MULTICAST_STATE`, `NEARBY_WIFI_DEVICES` with `neverForLocation`, `ACCESS_LOCAL_NETWORK`):** Used solely to discover Google Cast speakers, smart displays, and Speaker Groups on your local Wi-Fi network and stream your announcement audio directly to those devices over your LAN.
+- **Media Playback Foreground Service (`FOREGROUND_SERVICE`, `FOREGROUND_SERVICE_MEDIA_PLAYBACK`, `POST_NOTIFICATIONS`):** Used to keep the embedded local HTTP audio server running briefly while your selected Google Cast device downloads and plays your announcement, and to display the required system media playback notification.
+
+## 3. Data Storage, Retention & Deletion
+- Recorded voice notes, saved announcement titles, and your selected Cast device preference are stored locally on your Android device in app-private storage (`filesDir` and `SharedPreferences`).
+- You can delete any individual saved announcement inside the App at any time, or delete all local App data by uninstalling the App or clearing its storage in Android Settings.
+
+## 4. Third-Party Services
+- The App uses the **Google Play services Cast SDK** (`com.google.android.gms:play-services-cast-framework`) and **AndroidX MediaRouter** to discover and communicate with Google Cast devices on your local Wi-Fi network.
+- Learn more about Google's privacy practices in the [Google Privacy Policy](https://policies.google.com/privacy).
+
+## 5. Children's Privacy
+The App does not knowingly collect personal information from anyone, including children under the age of 13.
+
+## 6. Changes to This Privacy Policy
+We may update this Privacy Policy from time to time. Any updates will be posted on this page with an updated effective date.
+
+## 7. Contact
+For questions about this Privacy Policy or the App, please open an issue at:  
+https://github.com/amritsinghbains/Announcement-on-Google-Devices
