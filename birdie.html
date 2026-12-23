@@ -1,1 +1,256 @@
-test
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="light dark" />
+  <title>Privacy Policy — Birdie</title>
+  <style>
+    :root {
+      --bg: #f4f8f8;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #dbe7e7;
+      --teal: #0f766e;
+      --ocean: #0284c7;
+      --badge-bg: #e6f6f3;
+      --badge-text: #0f766e;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0b1417;
+        --card: #122026;
+        --text: #e6f1f2;
+        --muted: #9eb3b8;
+        --border: #20363f;
+        --teal: #2dd4bf;
+        --ocean: #38bdf8;
+        --badge-bg: #153433;
+        --badge-text: #5eead4;
+      }
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+
+    header {
+      background: linear-gradient(135deg, #0f766e 0%, #0284c7 100%);
+      color: #ffffff;
+      padding: 48px 20px 44px;
+      text-align: center;
+    }
+
+    header h1 {
+      margin: 0 0 8px;
+      font-size: 2rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    header p {
+      margin: 0;
+      opacity: 0.92;
+      font-size: 1rem;
+    }
+
+    main {
+      max-width: 780px;
+      margin: -24px auto 48px;
+      padding: 0 16px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 28px 28px;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+    }
+
+    .highlight {
+      display: inline-block;
+      background: var(--badge-bg);
+      color: var(--badge-text);
+      font-weight: 700;
+      font-size: 0.88rem;
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 16px;
+    }
+
+    h2 {
+      margin: 28px 0 10px;
+      font-size: 1.2rem;
+      color: var(--teal);
+    }
+
+    h2:first-of-type {
+      margin-top: 12px;
+    }
+
+    p {
+      margin: 0 0 12px;
+    }
+
+    ul {
+      margin: 8px 0 14px;
+      padding-left: 22px;
+    }
+
+    li {
+      margin-bottom: 8px;
+    }
+
+    .meta {
+      color: var(--muted);
+      font-size: 0.9rem;
+      margin-bottom: 18px;
+    }
+
+    a {
+      color: var(--ocean);
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.86em;
+      background: var(--badge-bg);
+      color: var(--badge-text);
+      padding: 2px 6px;
+      border-radius: 6px;
+    }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.85rem;
+      margin-top: 24px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Birdie Privacy Policy</h1>
+    <p>100% On-Device Notification Reading &amp; Hands-Free Voice Replies</p>
+  </header>
+
+  <main>
+    <article class="card">
+      <div class="highlight">Zero Data Collection &bull; No INTERNET Permission</div>
+      <p class="meta">
+        <strong>App:</strong> Birdie (<code>app.birdie</code>)<br />
+        <strong>Effective Date:</strong> December 22, 2026
+      </p>
+
+      <p>
+        Birdie is designed from the ground up for complete privacy. The app runs entirely on your
+        Android device and <strong>does not even request the <code>INTERNET</code> permission</strong>.
+        Birdie cannot upload, transmit, sell, or share any personal information, notification content,
+        voice audio, or replies with any external server or third party.
+      </p>
+
+      <h2>1. Data We Collect</h2>
+      <p>
+        <strong>None.</strong> Birdie does not collect, store on remote servers, analyze, or transmit
+        any personal data, usage analytics, crash reports, advertising identifiers, or device location.
+      </p>
+
+      <h2>2. Permissions and How They Are Used Locally</h2>
+      <ul>
+        <li>
+          <strong>Notification Access (<code>BIND_NOTIFICATION_LISTENER_SERVICE</code>):</strong>
+          Used solely on your device to read incoming notifications aloud through your headphones
+          (or speaker, if you disable Headphones Only) and to suppress overlapping app notification
+          sounds while Birdie is active and speaking. A brief recent-activity list is held only in
+          temporary local memory while the app runs and can be cleared at any time.
+        </li>
+        <li>
+          <strong>Microphone (<code>RECORD_AUDIO</code>) &amp; Microphone Foreground Service (<code>FOREGROUND_SERVICE_MICROPHONE</code>):</strong>
+          Used only after a messaging notification prompt to listen for your spoken Yes/No decision
+          and voice reply. Audio is processed 100% offline on your device using an embedded
+          <strong>Whisper Base (int8)</strong> speech recognition model and is immediately discarded
+          from memory after transcription. Audio is never saved to disk or transmitted off-device.
+        </li>
+        <li>
+          <strong>Direct Reply (Android <code>RemoteInput</code>):</strong>
+          When you confirm a reply, Birdie hands your transcribed text directly back to the
+          originating messaging app on your device via Android's built-in <code>RemoteInput</code>
+          API.
+        </li>
+        <li>
+          <strong>Bluetooth (<code>BLUETOOTH_CONNECT</code>) &amp; Audio Settings (<code>MODIFY_AUDIO_SETTINGS</code>):</strong>
+          Used locally to detect connected headphones or earbuds and to smoothly fade out, pause, and
+          fade back in media playback around notification readouts and voice prompts.
+        </li>
+        <li>
+          <strong>Notifications (<code>POST_NOTIFICATIONS</code>):</strong>
+          Used for Birdie's silent background service notification and optional built-in test alerts.
+        </li>
+        <li>
+          <strong>On-Device Text-to-Speech:</strong>
+          Speech synthesis is powered locally on your device by the embedded
+          <strong>Kokoro v1.0 (82M)</strong> neural voice model for English and Android's installed
+          system Text-to-Speech voices for other supported languages.
+        </li>
+      </ul>
+
+      <h2>3. Third-Party Services</h2>
+      <p>
+        Birdie contains no advertising SDKs, no analytics SDKs, no social logins, and no third-party
+        cloud APIs. Because the app does not request network access, it communicates with no external
+        services.
+      </p>
+
+      <h2>4. Data Retention and Deletion</h2>
+      <p>
+        Birdie stores only your local app preferences (selected language, voice, alert length, and
+        Headphones Only setting) on your device using standard Android app storage. Recent activity
+        is kept only in memory and cleared when you tap <strong>Clear</strong> or close the app.
+        Uninstalling Birdie permanently removes all local preferences and extracted on-device model
+        files.
+      </p>
+
+      <h2>5. Children's Privacy</h2>
+      <p>
+        Birdie does not collect personal information from anyone, including children under the age
+        of 13.
+      </p>
+
+      <h2>6. Changes to This Policy</h2>
+      <p>
+        If Birdie's privacy practices ever change, this policy will be updated here with a revised
+        effective date before any update collecting data is released.
+      </p>
+
+      <h2>7. Contact</h2>
+      <p>
+        If you have questions or concerns about this Privacy Policy, please open an issue on our
+        GitHub repository:
+        <a href="https://github.com/amritsinghbains/birdie/issues" target="_blank" rel="noopener noreferrer">
+          github.com/amritsinghbains/birdie/issues
+        </a>
+      </p>
+    </article>
+
+    <footer>
+      &copy; 2026 Birdie (<code>app.birdie</code>). Built for 100% on-device privacy.
+    </footer>
+  </main>
+</body>
+</html>
